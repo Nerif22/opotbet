@@ -97,6 +97,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
             filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.72));
         }
 
@@ -106,14 +107,17 @@
             object-fit: contain;
             pointer-events: none;
             user-select: none;
+            display: block;
         }
 
         .reel-icon-fallback {
-            font-size: 2.75rem;
+            font-size: 3rem;
             line-height: 1;
-            display: none;
+            display: flex;
             align-items: center;
             justify-content: center;
+            width: 100%;
+            height: 100%;
         }
 
         .paytable-icon-img {
@@ -121,148 +125,17 @@
             height: 100%;
             object-fit: contain;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+            display: block;
         }
 
         .paytable-icon-fallback {
-            font-size: 1.75rem;
+            font-size: 1.85rem;
             line-height: 1;
-            display: none;
+            display: flex;
             align-items: center;
             justify-content: center;
-        }
-        // --- 3. Усі 10 символів: 3D PNG-іконки з кореня репозиторію + емодзі-резерв + ПРИХОВАНІ ваги ---
-        const SYMBOLS = [
-            {
-                id: 'povistka',
-                label: 'Повістка',
-                short: '📩',
-                img: 'povistka.png',
-                rarity: 'Легендарний',
-                badgeClass: 'bg-red-500/20 text-red-300 border-red-400/50',
-                rowBorder: 'border-red-400/50',
-                weight: 2,
-                mult: 100,
-                winMsg: '🚨 ТРИ ПОВІСТКИ! Легендарний джекпот ×100!'
-            },
-            {
-                id: 'nonstop',
-                label: 'Банка Non Stop',
-                short: '⚡',
-                img: 'nonstop.png',
-                rarity: 'Епічний',
-                badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50',
-                rowBorder: 'border-cyan-400/45',
-                weight: 6,
-                mult: 40,
-                winMsg: '⚡ ТРИ NON STOP! Епічний заряд ×40!'
-            },
-            {
-                id: 'elephant',
-                label: 'Слон',
-                short: '🐘',
-                img: 'slon.png',
-                rarity: 'Рідкісний',
-                badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50',
-                rowBorder: 'border-indigo-400/35',
-                weight: 13,
-                mult: 15,
-                winMsg: '🐘 ТРИ СЛОНИ! Наш слоняра виносить слот ×15!'
-            },
-            {
-                id: 'grinder',
-                label: 'Болгарка',
-                short: '⚙️',
-                img: 'grinder.png',
-                rarity: 'Рідкісний',
-                badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-400/50',
-                rowBorder: 'border-orange-400/35',
-                weight: 13,
-                mult: 15,
-                winMsg: '⚙️ ТРИ БОЛГАРКИ! Іскри летять до стелі ×15!'
-            },
-            {
-                id: 'crow',
-                label: 'Ворона',
-                short: '🐦',
-                img: 'vorona.png',
-                rarity: 'Рідкісний',
-                badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-400/50',
-                rowBorder: 'border-purple-400/35',
-                weight: 13,
-                mult: 15,
-                winMsg: '🐦 ТРИ ВОРОНИ! Кар-кар, фантики твої ×15!'
-            },
-            {
-                id: 'seagull',
-                label: 'Чайка',
-                short: '🕊️',
-                img: 'chayka.png',
-                rarity: 'Рідкісний',
-                badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/50',
-                rowBorder: 'border-sky-400/35',
-                weight: 13,
-                mult: 15,
-                winMsg: '🕊️ ТРИ ЧАЙКИ! Занесли ×15 прямо з моря!'
-            },
-            {
-                id: 'clown',
-                label: 'Клоун із пивом',
-                short: '🤡',
-                img: 'clown.png',
-                rarity: 'Рідкісний',
-                badgeClass: 'bg-pink-500/20 text-pink-300 border-pink-400/50',
-                rowBorder: 'border-pink-400/35',
-                weight: 13,
-                mult: 15,
-                winMsg: '🤡🍺 ТРИ КЛОУНИ З ПИВОМ! Вечірка ×15!'
-            },
-            {
-                id: 'seven',
-                label: 'Сімка',
-                short: '7️⃣',
-                img: 'seven.png',
-                rarity: 'Звичайний',
-                badgeClass: 'bg-slate-500/20 text-slate-300 border-slate-400/40',
-                rowBorder: 'border-slate-500/30',
-                weight: 22,
-                mult: 5,
-                winMsg: '7️⃣ Три сімки в лінію! Класичні ×5.'
-            },
-            {
-                id: 'diamond',
-                label: 'Діамант',
-                short: '💎',
-                img: 'diamond.png',
-                rarity: 'Звичайний',
-                badgeClass: 'bg-slate-500/20 text-slate-300 border-slate-400/40',
-                rowBorder: 'border-slate-500/30',
-                weight: 22,
-                mult: 5,
-                winMsg: '💎 Три діаманти! Трохи блиску ×5.'
-            },
-            {
-                id: 'money',
-                label: 'Дай гроші',
-                short: '🤲',
-                img: 'money.png',
-                rarity: 'Секретний (Пасхалка)',
-                badgeClass: 'bg-amber-500/20 text-amber-300 border-red-400/60',
-                rowBorder: 'border-red-500/50',
-                weight: 3, // Ультрарідкісна пасхалка
-                mult: 0,
-                isPenalty: true,
-                winMsg: '🚨 3× «ДАЙ ГРОШІ»! ТОТАЛЬНА КОНФІСКАЦІЯ — ВЕСЬ БАЛАНС ЗГОРІВ ДО 0!'
-            }
-        ];
-
-        function renderSymbolImg(sym, isPaytable = false) {
-            const imgClass = isPaytable ? 'paytable-icon-img' : 'reel-icon-img';
-            const fbClass = isPaytable ? 'paytable-icon-fallback' : 'reel-icon-fallback';
-            return `
-                <img src="${sym.img}" alt="${sym.label}" class="${imgClass}" loading="eager" decoding="async"
-                     onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-                <span class="${fbClass}" aria-hidden="true">${sym.short}</span>
-            `;
+            width: 100%;
+            height: 100%;
         }
 
         @keyframes cellWinPulse {
@@ -645,374 +518,149 @@
             { id: 5, name: 'Діаг. ↗', color: '#fb7185', indices: [6, 4, 2], coords: [[2, 0], [1, 1], [0, 2]] }
         ];
 
-        // --- 3. Усі 10 символів: об’ємні 3D-style SVG-іконки + ПРИХОВАНІ ваги ---
+        // --- 3. Усі 10 символів: локальні 3D PNG з кореня репозиторію + емодзі-резерв + ПРИХОВАНІ ваги ---
         const SYMBOLS = [
             {
                 id: 'povistka',
                 label: 'Повістка',
-                short: '📩',
+                short: '🪖',
+                img: 'povistka.png',
                 rarity: 'Легендарний',
                 badgeClass: 'bg-red-500/20 text-red-300 border-red-400/50',
                 rowBorder: 'border-red-400/50',
                 weight: 2,
                 mult: 100,
-                winMsg: '🚨 ТРИ ПОВІСТКИ! Легендарний джекпот ×100!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="pvPaper" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fffbeb"/>
-                                <stop offset="55%" stop-color="#fef3c7"/>
-                                <stop offset="100%" stop-color="#e7d3a0"/>
-                            </linearGradient>
-                            <linearGradient id="pvSeal" x1="33" y1="36" x2="49" y2="52" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#f87171"/>
-                                <stop offset="100%" stop-color="#991b1b"/>
-                            </linearGradient>
-                            <filter id="pvGlow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#facc15" flood-opacity="0.7"/>
-                            </filter>
-                        </defs>
-                        <rect x="13" y="8" width="40" height="50" rx="5" fill="#78350f" opacity="0.35"/>
-                        <g filter="url(#pvGlow)">
-                            <rect x="11" y="6" width="40" height="50" rx="5" fill="url(#pvPaper)" stroke="#b45309" stroke-width="2"/>
-                        </g>
-                        <rect x="16" y="12" width="30" height="7" rx="2" fill="#92400e"/>
-                        <text x="31" y="17.3" text-anchor="middle" fill="#fef3c7" font-family="Arial,sans-serif" font-weight="900" font-size="4.8" letter-spacing="0.4">ПОВІСТКА</text>
-                        <path d="M16 25H46M16 30H46M16 35H35" stroke="#78350f" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-                        <circle cx="31" cy="34" r="9" stroke="#d97706" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.35"/>
-                        <path d="M16 46C19 42 22 49 25 44C27 41 28 47 30 45" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
-                        <circle cx="40" cy="43" r="8" fill="url(#pvSeal)" stroke="#fecaca" stroke-width="1.2"/>
-                        <circle cx="40" cy="43" r="5" fill="none" stroke="#fef2f2" stroke-width="1" stroke-dasharray="1.5 1.5"/>
-                        <path d="M37.5 43L39.5 45L43 41" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                `
+                winMsg: '🚨 ТРИ ПОВІСТКИ! Легендарний джекпот ×100!'
             },
             {
                 id: 'nonstop',
                 label: 'Банка Non Stop',
                 short: '⚡',
+                img: 'nonstop.png',
                 rarity: 'Епічний',
                 badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50',
                 rowBorder: 'border-cyan-400/45',
                 weight: 6,
                 mult: 40,
-                winMsg: '⚡ ТРИ NON STOP! Епічний заряд ×40!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="nsBody" x1="18" y1="8" x2="46" y2="8" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0f172a"/>
-                                <stop offset="28%" stop-color="#0284c7"/>
-                                <stop offset="52%" stop-color="#38bdf8"/>
-                                <stop offset="75%" stop-color="#0369a1"/>
-                                <stop offset="100%" stop-color="#020617"/>
-                            </linearGradient>
-                            <linearGradient id="nsRim" x1="18" y1="0" x2="46" y2="0" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#64748b"/>
-                                <stop offset="45%" stop-color="#f8fafc"/>
-                                <stop offset="100%" stop-color="#475569"/>
-                            </linearGradient>
-                            <linearGradient id="nsBolt" x1="25" y1="14" x2="39" y2="42" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fef08a"/>
-                                <stop offset="100%" stop-color="#84cc16"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="20" y="9" width="26" height="49" rx="5" fill="#000" opacity="0.45"/>
-                        <rect x="18" y="8" width="28" height="48" rx="4.5" fill="url(#nsBody)" stroke="#67e8f9" stroke-width="1.4"/>
-                        <rect x="20" y="5" width="24" height="4.5" rx="2" fill="url(#nsRim)"/>
-                        <rect x="20" y="54.5" width="24" height="3.5" rx="1.5" fill="url(#nsRim)"/>
-                        <rect x="22" y="10" width="3.5" height="43" rx="1.5" fill="#ffffff" opacity="0.22"/>
-                        <path d="M35 14L25 30H32L29.5 42L40 25H33L35 14Z" fill="url(#nsBolt)" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round"/>
-                        <text x="32" y="51" text-anchor="middle" fill="#fef08a" font-family="Arial,sans-serif" font-weight="900" font-size="7.5" letter-spacing="0.4">NON STOP</text>
-                        <circle cx="41" cy="18" r="1.3" fill="#e0f2fe" opacity="0.8"/>
-                        <circle cx="24" cy="37" r="1.1" fill="#e0f2fe" opacity="0.8"/>
-                    </svg>
-                `
+                winMsg: '⚡ ТРИ NON STOP! Епічний заряд ×40!'
             },
             {
-                id: 'elephant',
+                id: 'slon',
                 label: 'Слон',
                 short: '🐘',
+                img: 'slon.png',
                 rarity: 'Рідкісний',
                 badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50',
                 rowBorder: 'border-indigo-400/35',
                 weight: 13,
                 mult: 15,
-                winMsg: '🐘 ТРИ СЛОНИ! Наш слоняра виносить слот ×15!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <radialGradient id="elHead" cx="40%" cy="32%" r="65%">
-                                <stop offset="0%" stop-color="#e2e8f0"/>
-                                <stop offset="55%" stop-color="#94a3b8"/>
-                                <stop offset="100%" stop-color="#475569"/>
-                            </radialGradient>
-                            <linearGradient id="elEar" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#94a3b8"/>
-                                <stop offset="100%" stop-color="#334155"/>
-                            </linearGradient>
-                            <linearGradient id="elTusk" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#fef3c7"/>
-                            </linearGradient>
-                        </defs>
-                        <ellipse cx="16" cy="29" rx="11" ry="13" fill="url(#elEar)" stroke="#334155" stroke-width="1.5"/>
-                        <ellipse cx="48" cy="29" rx="11" ry="13" fill="url(#elEar)" stroke="#334155" stroke-width="1.5"/>
-                        <ellipse cx="17" cy="30" rx="6" ry="8" fill="#fda4af" opacity="0.28"/>
-                        <ellipse cx="47" cy="30" rx="6" ry="8" fill="#fda4af" opacity="0.28"/>
-                        <ellipse cx="32" cy="40" rx="17" ry="13" fill="url(#elHead)"/>
-                        <circle cx="32" cy="27" r="14.5" fill="url(#elHead)" stroke="#475569" stroke-width="1.2"/>
-                        <path d="M26 36L17 44C20 46 24 44 27 40Z" fill="url(#elTusk)" stroke="#cbd5e1" stroke-width="0.9"/>
-                        <path d="M38 36L47 44C44 46 40 44 37 40Z" fill="url(#elTusk)" stroke="#cbd5e1" stroke-width="0.9"/>
-                        <path d="M28 32C28 42 22 48 24 54C25.5 57.5 31 57 31 53C31 48 36 45 36.5 32Z" fill="url(#elHead)" stroke="#475569" stroke-width="1.1"/>
-                        <circle cx="26" cy="25" r="2.8" fill="#0f172a"/>
-                        <circle cx="38" cy="25" r="2.8" fill="#0f172a"/>
-                        <circle cx="25.2" cy="24" r="1" fill="#ffffff"/>
-                        <circle cx="37.2" cy="24" r="1" fill="#ffffff"/>
-                    </svg>
-                `
+                winMsg: '🐘 ТРИ СЛОНИ! Наш слоняра виносить слот ×15!'
             },
             {
                 id: 'grinder',
                 label: 'Болгарка',
                 short: '⚙️',
+                img: 'grinder.png',
                 rarity: 'Рідкісний',
                 badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-400/50',
                 rowBorder: 'border-orange-400/35',
                 weight: 13,
                 mult: 15,
-                winMsg: '⚙️ ТРИ БОЛГАРКИ! Іскри летять до стелі ×15!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <radialGradient id="grDisc" cx="45%" cy="45%" r="55%">
-                                <stop offset="0%" stop-color="#f8fafc"/>
-                                <stop offset="45%" stop-color="#64748b"/>
-                                <stop offset="100%" stop-color="#1e293b"/>
-                            </radialGradient>
-                            <linearGradient id="grBody" x1="22" y1="16" x2="54" y2="34" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fb923c"/>
-                                <stop offset="50%" stop-color="#ea580c"/>
-                                <stop offset="100%" stop-color="#9a3412"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="21" cy="40" r="15" fill="url(#grDisc)" stroke="#e2e8f0" stroke-width="2"/>
-                        <circle cx="21" cy="40" r="11" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.6"/>
-                        <circle cx="21" cy="40" r="5" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
-                        <path d="M12 29C17 24 26 24 31 29L27 33C23 29 19 29 16 33Z" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
-                        <path d="M23 24L42 14L55 22L48 33L33 27L25 33Z" fill="url(#grBody)" stroke="#fed7aa" stroke-width="1.4" stroke-linejoin="round"/>
-                        <rect x="46" y="18" width="12" height="6" rx="2" transform="rotate(28 46 18)" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-                        <path d="M9 52L4 57M14 55L11 61M6 45L1 47M17 56L19 61" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
-                        <circle cx="8" cy="51" r="2" fill="#fff"/>
-                    </svg>
-                `
+                winMsg: '⚙️ ТРИ БОЛГАРКИ! Іскри летять до стелі ×15!'
             },
             {
-                id: 'crow',
+                id: 'vorona',
                 label: 'Ворона',
                 short: '🐦',
+                img: 'vorona.png',
                 rarity: 'Рідкісний',
                 badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-400/50',
                 rowBorder: 'border-purple-400/35',
                 weight: 13,
                 mult: 15,
-                winMsg: '🐦 ТРИ ВОРОНИ! Кар-кар, фантики твої ×15!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="crFeather" x1="16" y1="14" x2="54" y2="50" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#334155"/>
-                                <stop offset="48%" stop-color="#0f172a"/>
-                                <stop offset="100%" stop-color="#1e1b4b"/>
-                            </linearGradient>
-                            <linearGradient id="crBeak" x1="6" y1="22" x2="20" y2="28" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fef08a"/>
-                                <stop offset="100%" stop-color="#ca8a04"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M41 37L58 43L48 49L39 42Z" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
-                        <ellipse cx="34" cy="36" rx="15.5" ry="11.5" fill="url(#crFeather)" stroke="#64748b" stroke-width="1.2"/>
-                        <path d="M27 32C32 30 40 31 44 37C39 40 31 40 27 36Z" fill="#1e293b" stroke="#38bdf8" stroke-width="0.9" opacity="0.7"/>
-                        <circle cx="26" cy="22" r="9.5" fill="url(#crFeather)" stroke="#64748b" stroke-width="1.2"/>
-                        <path d="M17 20.5L5 25L18 27.5Z" fill="url(#crBeak)" stroke="#854d0e" stroke-width="1"/>
-                        <circle cx="22.5" cy="20.5" r="2.6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1"/>
-                        <circle cx="21.8" cy="19.8" r="0.9" fill="#ffffff"/>
-                        <path d="M29 47L27 56M36 47L39 56M24 56H30M36 56H42" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
-                `
+                winMsg: '🐦 ТРИ ВОРОНИ! Кар-кар, фантики твої ×15!'
             },
             {
-                id: 'seagull',
+                id: 'chayka',
                 label: 'Чайка',
                 short: '🕊️',
+                img: 'chayka.png',
                 rarity: 'Рідкісний',
                 badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/50',
                 rowBorder: 'border-sky-400/35',
                 weight: 13,
                 mult: 15,
-                winMsg: '🕊️ ТРИ ЧАЙКИ! Занесли ×15 прямо з моря!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="sgWing" x1="6" y1="12" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#f8fafc"/>
-                                <stop offset="65%" stop-color="#bae6fd"/>
-                                <stop offset="100%" stop-color="#38bdf8"/>
-                            </linearGradient>
-                            <radialGradient id="sgBody" cx="55%" cy="35%" r="60%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#cbd5e1"/>
-                            </radialGradient>
-                        </defs>
-                        <path d="M29 29C19 14 9 11 4 16C12 20 19 26 24 33Z" fill="url(#sgWing)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <ellipse cx="33" cy="35" rx="14.5" ry="8.5" fill="url(#sgBody)" stroke="#38bdf8" stroke-width="1.5"/>
-                        <circle cx="45" cy="28" r="7" fill="url(#sgBody)" stroke="#38bdf8" stroke-width="1.5"/>
-                        <path d="M51 26L60 29L51 32Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" stroke-linejoin="round"/>
-                        <circle cx="47" cy="26.8" r="1.8" fill="#0f172a"/>
-                        <circle cx="46.4" cy="26.1" r="0.7" fill="#fff"/>
-                        <path d="M33 32C22 17 10 19 5 28C14 27 21 31 28 39Z" fill="url(#sgWing)" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M19 36L9 42L16 43L22 39Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.3" stroke-linejoin="round"/>
-                    </svg>
-                `
+                winMsg: '🕊️ ТРИ ЧАЙКИ! Занесли ×15 прямо з моря!'
             },
             {
                 id: 'clown',
                 label: 'Клоун із пивом',
                 short: '🤡',
+                img: 'clown.png',
                 rarity: 'Рідкісний',
                 badgeClass: 'bg-pink-500/20 text-pink-300 border-pink-400/50',
                 rowBorder: 'border-pink-400/35',
                 weight: 13,
                 mult: 15,
-                winMsg: '🤡🍺 ТРИ КЛОУНИ З ПИВОМ! Вечірка ×15!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <radialGradient id="clFace" cx="42%" cy="35%" r="60%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#fef3c7"/>
-                            </radialGradient>
-                            <linearGradient id="clBottle" x1="44" y1="18" x2="54" y2="50" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#4ade80"/>
-                                <stop offset="50%" stop-color="#15803d"/>
-                                <stop offset="100%" stop-color="#14532d"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="14" cy="22" r="7.5" fill="#ec4899"/>
-                        <circle cx="11" cy="30" r="6" fill="#a855f7"/>
-                        <circle cx="40" cy="22" r="7.5" fill="#22d3ee"/>
-                        <circle cx="43" cy="30" r="6" fill="#facc15"/>
-                        <circle cx="27" cy="29" r="13.5" fill="url(#clFace)" stroke="#f59e0b" stroke-width="1.6"/>
-                        <circle cx="22.5" cy="25" r="2.3" fill="#0f172a"/>
-                        <circle cx="31.5" cy="25" r="2.3" fill="#0f172a"/>
-                        <circle cx="27" cy="30" r="4" fill="#ef4444" stroke="#991b1b" stroke-width="1.1"/>
-                        <circle cx="25.8" cy="28.8" r="1.2" fill="#fecaca"/>
-                        <path d="M20 35C23 41 31 41 34 35" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
-                        <g transform="rotate(-12 49 38)">
-                            <rect x="46" y="18" width="6" height="10" rx="1.5" fill="url(#clBottle)" stroke="#86efac" stroke-width="1.1"/>
-                            <rect x="43.5" y="27" width="11" height="24" rx="3" fill="url(#clBottle)" stroke="#86efac" stroke-width="1.3"/>
-                            <rect x="45.5" y="34" width="7" height="10" rx="1" fill="#fde047"/>
-                            <rect x="45.5" y="16" width="7" height="3" rx="1" fill="#facc15"/>
-                        </g>
-                    </svg>
-                `
+                winMsg: '🤡🍺 ТРИ КЛОУНИ З ПИВОМ! Вечірка ×15!'
             },
             {
                 id: 'seven',
                 label: 'Сімка',
                 short: '7️⃣',
+                img: 'seven.png',
                 rarity: 'Звичайний',
                 badgeClass: 'bg-slate-500/20 text-slate-300 border-slate-400/40',
                 rowBorder: 'border-slate-500/30',
                 weight: 22,
                 mult: 5,
-                winMsg: '7️⃣ Три сімки в лінію! Класичні ×5.',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="svGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fef08a"/>
-                                <stop offset="40%" stop-color="#ef4444"/>
-                                <stop offset="100%" stop-color="#7f1d1d"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M16 14H48L32 54H20L35 23H16Z" fill="#450a0a" transform="translate(2,3)"/>
-                        <path d="M16 14H48L32 54H20L35 23H16Z" fill="url(#svGrad)" stroke="#fef08a" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path d="M19 17H43" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
-                    </svg>
-                `
+                winMsg: '7️⃣ Три сімки в лінію! Класичні ×5.'
             },
             {
                 id: 'diamond',
                 label: 'Діамант',
                 short: '💎',
+                img: 'diamond.png',
                 rarity: 'Звичайний',
                 badgeClass: 'bg-slate-500/20 text-slate-300 border-slate-400/40',
                 rowBorder: 'border-slate-500/30',
                 weight: 22,
                 mult: 5,
-                winMsg: '💎 Три діаманти! Трохи блиску ×5.',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="dmTop" x1="12" y1="12" x2="52" y2="28" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#e0f2fe"/>
-                                <stop offset="50%" stop-color="#38bdf8"/>
-                                <stop offset="100%" stop-color="#818cf8"/>
-                            </linearGradient>
-                            <linearGradient id="dmBot" x1="10" y1="26" x2="54" y2="54" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#22d3ee"/>
-                                <stop offset="55%" stop-color="#0284c7"/>
-                                <stop offset="100%" stop-color="#312e81"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon points="18,12 46,12 56,26 8,26" fill="url(#dmTop)" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round"/>
-                        <polygon points="8,26 56,26 32,54" fill="url(#dmBot)" stroke="#bae6fd" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M18 12L24 26L32 54L40 26L46 12M24 26L32 12L40 26" stroke="#ffffff" stroke-width="1.2" opacity="0.65"/>
-                    </svg>
-                `
+                winMsg: '💎 Три діаманти! Трохи блиску ×5.'
             },
             {
                 id: 'money',
                 label: 'Дай гроші',
-                short: '🤲',
+                short: '💸',
+                img: 'money.png',
                 rarity: 'Секретний (Пасхалка)',
                 badgeClass: 'bg-amber-500/20 text-amber-300 border-red-400/60',
                 rowBorder: 'border-red-500/50',
                 weight: 3, // Ультрарідкісна пасхалка
                 mult: 0,
                 isPenalty: true,
-                winMsg: '🚨 3× «ДАЙ ГРОШІ»! ТОТАЛЬНА КОНФІСКАЦІЯ — ВЕСЬ БАЛАНС ЗГОРІВ ДО 0!',
-                render: () => `
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="mnBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#334155"/>
-                                <stop offset="100%" stop-color="#0f172a"/>
-                            </linearGradient>
-                            <linearGradient id="mnHoodie" x1="12" y1="30" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#657a4c"/>
-                                <stop offset="100%" stop-color="#364228"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="3" y="3" width="58" height="58" rx="12" fill="url(#mnBg)" stroke="#f59e0b" stroke-width="2"/>
-                        <path d="M12 49C13 36 20 31 32 31C44 31 51 36 52 49H12Z" fill="url(#mnHoodie)" stroke="#2c3620" stroke-width="1.6"/>
-                        <path d="M25 32L32 41L39 32" stroke="#1e2616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <ellipse cx="32" cy="21" rx="10.5" ry="11" fill="#f3c69f" stroke="#b47441" stroke-width="1.4"/>
-                        <path d="M22 18C22 11 26.5 9.5 32 9.5C37.5 9.5 42 11 42 18C39.5 14 35.5 13 32 13C28.5 13 24.5 14 22 18Z" fill="#3b281c"/>
-                        <path d="M25.5 19.5L29.5 20.5M38.5 19.5L34.5 20.5" stroke="#2c1d13" stroke-width="1.8" stroke-linecap="round"/>
-                        <circle cx="27.5" cy="22.5" r="1.6" fill="#111827"/>
-                        <circle cx="36.5" cy="22.5" r="1.6" fill="#111827"/>
-                        <path d="M28.5 27.2C30.5 26.3 33.5 26.3 35.5 27.2" stroke="#5c2f24" stroke-width="1.6" stroke-linecap="round"/>
-                        <ellipse cx="17.5" cy="39" rx="7" ry="5.5" transform="rotate(-12 17.5 39)" fill="#f3c69f" stroke="#b47441" stroke-width="1.4"/>
-                        <ellipse cx="46.5" cy="39" rx="7" ry="5.5" transform="rotate(12 46.5 39)" fill="#f3c69f" stroke="#b47441" stroke-width="1.4"/>
-                        <rect x="6" y="45" width="52" height="13" rx="4" fill="#dc2626" stroke="#facc15" stroke-width="1.6"/>
-                        <text x="32" y="54.2" text-anchor="middle" fill="#fef08a" font-family="Arial,sans-serif" font-weight="900" font-size="8.2" letter-spacing="0.2">ДАЙ ГРОШІ</text>
-                    </svg>
-                `
+                winMsg: '🚨 3× «ДАЙ ГРОШІ»! ТОТАЛЬНА КОНФІСКАЦІЯ — ВЕСЬ БАЛАНС ЗГОРІВ ДО 0!'
             }
         ];
+
+        // Залізобетонна функція рендеру іконки: якщо PNG відсутній, акуратно замінює <img> на чіткий великий емодзі
+        function renderSymbolImg(sym, isPaytable = false) {
+            const imgClass = isPaytable ? 'paytable-icon-img' : 'reel-icon-img';
+            const fbClass = isPaytable ? 'paytable-icon-fallback' : 'reel-icon-fallback';
+            return `<img src="${sym.img}" alt="${sym.label}" class="${imgClass}" loading="eager" decoding="async" onerror="window.handleSymbolImgError(this, '${sym.short}', '${fbClass}')" />`;
+        }
+
+        window.handleSymbolImgError = function(imgEl, emoji, fbClass) {
+            try {
+                const span = document.createElement('span');
+                span.className = fbClass;
+                span.setAttribute('aria-hidden', 'true');
+                span.textContent = emoji;
+                if (imgEl && imgEl.parentNode) {
+                    imgEl.parentNode.replaceChild(span, imgEl);
+                }
+            } catch (e) {}
+        };
 
         const BET_STEPS = [10, 25, 50, 100];
 
@@ -1143,379 +791,4 @@
                             ${group.rarity}
                         </div>
                         ${items.map(sym => sym.isPenalty ? `
-                            <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-red-950/75 to-amber-950/50 rounded-2xl px-3 py-2 border ${sym.rowBorder}">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-400/30 flex items-center justify-center shrink-0 p-1">
-                                        ${renderSymbolImg(sym, true)}
-                                    </div>
-                                    <div class="flex flex-col">
-                                        <span class="text-sm font-extrabold text-amber-200 leading-tight">${sym.label}</span>
-                                        <span class="mt-0.5 inline-flex w-fit items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${sym.badgeClass}">
-                                            Штраф
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="text-right shrink-0 flex flex-col gap-0.5">
-                                    <div class="text-[11px] font-black text-red-400 leading-none">3× → 0 (весь баланс)</div>
-                                    <div class="text-[11px] font-bold text-amber-300 leading-none">2× → −×2 ставки</div>
-                                </div>
-                            </div>
-                        ` : `
-                            <div class="flex items-center justify-between gap-2 bg-black/40 rounded-2xl px-3 py-2 border ${sym.rowBorder}">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 p-1">
-                                        ${renderSymbolImg(sym, true)}
-                                    </div>
-                                    <div class="flex flex-col">
-                                        <span class="text-sm font-extrabold text-white leading-tight">${sym.label}</span>
-                                        <span class="mt-0.5 inline-flex w-fit items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${sym.badgeClass}">
-                                            ${sym.rarity}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="text-right shrink-0">
-                                    <div class="text-[10px] text-purple-200/75 uppercase font-semibold">3× на лінії</div>
-                                    <div class="text-lg font-black text-yellow-300 neon-gold leading-none">×${sym.mult}</div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // --- 8. Допоміжні функції ---
-        function renderCellHTML(symObj, row = -1, col = -1) {
-            const coordAttr = (row >= 0 && col >= 0) ? `data-cell="${row}-${col}"` : '';
-            return `<div class="reel-cell" ${coordAttr}><div class="reel-icon-box">${renderSymbolImg(symObj, false)}</div></div>`;
-        }
-
-        function getRandomSymbol() {
-            const total = SYMBOLS.reduce((sum, s) => sum + s.weight, 0);
-            let r = Math.random() * total;
-            for (const s of SYMBOLS) {
-                if (r < s.weight) return s;
-                r -= s.weight;
-            }
-            return SYMBOLS[0];
-        }
-
-        function clearHighlights() {
-            paylinesSvg.innerHTML = '';
-            document.querySelectorAll('.line-badge').forEach(b => b.classList.remove('active-win', 'active-penalty'));
-            document.querySelectorAll('.reel-cell').forEach(c => c.classList.remove('cell-win', 'cell-penalty'));
-            slotMachineEl.classList.remove('win-animate', 'penalty-animate');
-        }
-
-        function drawPaylines(lineResults) {
-            const colX = [50, 150, 250];
-            const rowY = [45, 135, 225];
-            let svgHTML = '';
-
-            lineResults.forEach(({ line, isPenalty }) => {
-                const strokeColor = isPenalty ? '#ef4444' : line.color;
-                const d = line.coords.map(([r, c], i) => `${i === 0 ? 'M' : 'L'} ${colX[c]} ${rowY[r]}`).join(' ');
-                svgHTML += `<path class="payline-path" d="${d}" stroke="${strokeColor}" stroke-width="6" style="color:${strokeColor};" />`;
-                svgHTML += `<path class="payline-path" d="${d}" stroke="#ffffff" stroke-width="2" style="opacity:0.9;" />`;
-
-                const bl = document.getElementById(`badge-l-${line.id}`);
-                const br = document.getElementById(`badge-r-${line.id}`);
-                const cls = isPenalty ? 'active-penalty' : 'active-win';
-                if (bl) bl.classList.add(cls);
-                if (br) br.classList.add(cls);
-
-                line.coords.forEach(([r, c]) => {
-                    const cell = document.querySelector(`[data-cell="${r}-${c}"]`);
-                    if (cell) cell.classList.add(isPenalty ? 'cell-penalty' : 'cell-win');
-                });
-            });
-
-            paylinesSvg.innerHTML = svgHTML;
-        }
-
-        function triggerRedFlash() {
-            const flash = document.createElement('div');
-            flash.className = 'red-flash';
-            document.body.appendChild(flash);
-            setTimeout(() => flash.remove(), 800);
-        }
-
-        function spawnConfetti() {
-            const colors = ['#facc15', '#ec4899', '#22d3ee', '#4ade80', '#c084fc'];
-            for (let i = 0; i < 36; i++) {
-                const el = document.createElement('div');
-                el.className = 'confetti-piece';
-                el.style.left = Math.random() * 100 + 'vw';
-                el.style.top = '-12px';
-                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                document.body.appendChild(el);
-                const drift = (Math.random() - 0.5) * 180;
-                el.animate([
-                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
-                    { transform: `translate(${drift}px, ${window.innerHeight + 20}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
-                ], {
-                    duration: 1100 + Math.random() * 900,
-                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-                }).onfinish = () => el.remove();
-            }
-        }
-
-        function syncBetButtons() {
-            betBtns.forEach(b => {
-                const active = parseInt(b.dataset.bet, 10) === state.bet;
-                b.className = active
-                    ? 'bet-btn py-2 rounded-xl font-bold text-sm transition bg-pink-600 text-white border border-pink-400 shadow-md shadow-pink-500/30 active:scale-95'
-                    : 'bet-btn py-2 rounded-xl font-bold text-sm transition bg-white/10 hover:bg-white/20 border border-white/10 active:scale-95';
-            });
-        }
-
-        function updateUI() {
-            balanceEl.textContent = state.balance.toLocaleString('uk-UA');
-            currentBetLabel.textContent = `${state.bet} Фант.`;
-            soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
-            soundLabel.textContent = state.soundEnabled ? 'Звук' : 'Тиша';
-            spinBtn.disabled = state.isSpinning || state.balance < state.bet;
-
-            // Показувати кнопку +1000, коли баланс став 0
-            if (state.balance === 0) {
-                refillBtn.classList.remove('hidden');
-            } else {
-                refillBtn.classList.add('hidden');
-            }
-
-            syncBetButtons();
-
-            if (state.history.length === 0) {
-                historyList.innerHTML = '<li class="text-purple-300/70 text-center py-1">Поки порожньо — зроби перший спін!</li>';
-            } else {
-                historyList.innerHTML = state.history.map(item => {
-                    const cls = item.delta > 0 ? 'text-emerald-400' : 'text-rose-400';
-                    const sign = item.delta > 0 ? `+${item.delta}` : `${item.delta}`;
-                    return `
-                        <li class="flex items-center justify-between bg-black/35 rounded-lg px-2.5 py-1.5 border border-white/5 gap-2">
-                            <span class="tracking-wide font-medium text-purple-100 truncate">${item.label}</span>
-                            <span class="font-extrabold ${cls} shrink-0">${sign}</span>
-                        </li>
-                    `;
-                }).join('');
-            }
-        }
-
-        // --- 9. Анімація обертання барабанів ---
-        function spinReelColumn(reelEl, colIndex, finalColSymbols, durationMs) {
-            return new Promise(resolve => {
-                const spacerCount = 12;
-                let html = '';
-                for (let i = 0; i < spacerCount; i++) {
-                    html += renderCellHTML(SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
-                }
-                finalColSymbols.forEach((sym, rowIdx) => {
-                    html += renderCellHTML(sym, rowIdx, colIndex);
-                });
-                reelEl.innerHTML = html;
-
-                const offsetPx = spacerCount * 90;
-                reelEl.style.transition = 'none';
-                reelEl.style.transform = 'translateY(0px)';
-                reelEl.offsetHeight;
-
-                reelEl.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 0.86, 0.24, 1)`;
-                reelEl.style.transform = `translateY(-${offsetPx}px)`;
-
-                setTimeout(() => {
-                    reelEl.style.transition = 'none';
-                    reelEl.innerHTML = finalColSymbols.map((sym, rowIdx) => renderCellHTML(sym, rowIdx, colIndex)).join('');
-                    reelEl.style.transform = 'translateY(0px)';
-                    playTone(300 + colIndex * 40, 0.05, 'square', 0.06);
-                    resolve();
-                }, durationMs);
-            });
-        }
-
-        // --- 10. Головний спін та перевірка 5 ліній ---
-        async function handleSpin() {
-            if (state.isSpinning) return;
-            if (state.balance < state.bet) {
-                resultMsgEl.textContent = 'Не вистачає фантиків! Зменш ставку або натисни «+1000» 😉';
-                return;
-            }
-
-            initAudio();
-            clearHighlights();
-            state.isSpinning = true;
-            state.balance -= state.bet;
-            resultMsgEl.textContent = 'Барабани 3×3 крутяться... 🤞';
-            updateUI();
-
-            try { tg?.HapticFeedback?.impactOccurred('medium'); } catch (e) {}
-
-            const tickTimer = setInterval(() => {
-                playTone(540 + Math.random() * 190, 0.03, 'square', 0.025);
-            }, 110);
-
-            // Матриця 3×3 (індекси 0..8)
-            const flat = Array.from({ length: 9 }, () => getRandomSymbol());
-            const grid = [
-                [flat[0], flat[1], flat[2]],
-                [flat[3], flat[4], flat[5]],
-                [flat[6], flat[7], flat[8]]
-            ];
-
-            await Promise.all([
-                spinReelColumn(reels[0], 0, [grid[0][0], grid[1][0], grid[2][0]], 780),
-                spinReelColumn(reels[1], 1, [grid[0][1], grid[1][1], grid[2][1]], 1220),
-                spinReelColumn(reels[2], 2, [grid[0][2], grid[1][2], grid[2][2]], 1650)
-            ]);
-
-            clearInterval(tickTimer);
-
-            let totalWin = 0;
-            let totalPenalty = 0;
-            let wipeBalance = false;
-            const hitLines = [];
-            const notes = [];
-
-            PAYLINES.forEach(line => {
-                const [s0, s1, s2] = line.indices.map(i => flat[i]);
-                const arr = [s0, s1, s2];
-                const moneyCount = arr.filter(s => s.id === 'money').length;
-
-                if (moneyCount === 3) {
-                    wipeBalance = true;
-                    hitLines.push({ line, isPenalty: true });
-                    notes.push(`Л${line.id}: 3× «ДАЙ ГРОШІ» (ВЕСЬ БАЛАНС → 0!)`);
-                } else if (moneyCount === 2) {
-                    const pen = state.bet * 2;
-                    totalPenalty += pen;
-                    hitLines.push({ line, isPenalty: true });
-                    notes.push(`Л${line.id}: 2× «Дай гроші» (−${pen})`);
-                } else if (s0.id === s1.id && s1.id === s2.id) {
-                    const win = Math.round(state.bet * s0.mult);
-                    totalWin += win;
-                    hitLines.push({ line, isPenalty: false });
-                    notes.push(`Л${line.id}: 3× ${s0.short} (+${win})`);
-                }
-            });
-
-            if (hitLines.length > 0) drawPaylines(hitLines);
-
-            let netDelta = 0;
-            let historyLabel = `Спін ${flat[3].short}${flat[4].short}${flat[5].short}`;
-
-            if (wipeBalance) {
-                netDelta = -(state.balance + state.bet);
-                state.balance = 0;
-                resultMsgEl.textContent = '🚨 3× «ДАЙ ГРОШІ»! ТОТАЛЬНА КОНФІСКАЦІЯ — ВЕСЬ БАЛАНС ЗГОРІВ ДО 0!';
-                slotMachineEl.classList.add('penalty-animate');
-                triggerRedFlash();
-                playPenaltyTrombone();
-                historyLabel = '🚨 3× Дай гроші (обнулення)';
-                try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (e) {}
-            } else {
-                const rawDelta = totalWin - totalPenalty;
-                const oldBal = state.balance;
-                state.balance = Math.max(0, state.balance + rawDelta);
-                netDelta = (state.balance - oldBal) - state.bet;
-
-                if (totalPenalty > 0 && totalWin === 0) {
-                    resultMsgEl.textContent = `🤲 ${notes.join(' • ')}`;
-                    slotMachineEl.classList.add('penalty-animate');
-                    triggerRedFlash();
-                    playPenaltyTrombone();
-                    historyLabel = `⚠️ Штраф (${hitLines.length} лін.)`;
-                    try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (e) {}
-                } else if (totalWin > 0) {
-                    const winCount = hitLines.filter(h => !h.isPenalty).length;
-                    const displayNotes = notes.length > 2 ? `${notes.slice(0, 2).join(' • ')} + ще ${notes.length - 2}` : notes.join(' • ');
-                    resultMsgEl.textContent = `🎉 ${displayNotes} | Разом: +${totalWin}`;
-                    slotMachineEl.classList.add('win-animate');
-                    const isBig = totalWin >= state.bet * 15;
-                    playWinFanfare(isBig);
-                    if (isBig) spawnConfetti();
-                    historyLabel = `✨ ${winCount} лін. ${flat[4].short}`;
-                    try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
-                } else {
-                    resultMsgEl.textContent = LOSS_MESSAGES[Math.floor(Math.random() * LOSS_MESSAGES.length)];
-                    playLossBuzz();
-                }
-            }
-
-            state.history.unshift({ label: historyLabel, delta: netDelta });
-            if (state.history.length > 5) state.history.pop();
-
-            state.isSpinning = false;
-            updateUI();
-        }
-
-        // --- 11. Обробники подій ---
-        spinBtn.addEventListener('click', handleSpin);
-        paytableBtn.addEventListener('click', () => {
-            initAudio();
-            playTone(540, 0.05, 'triangle', 0.05);
-            paytableModal.classList.remove('hidden');
-            paytableModal.classList.add('flex');
-        });
-        closePaytableBtn.addEventListener('click', () => {
-            paytableModal.classList.add('hidden');
-            paytableModal.classList.remove('flex');
-        });
-        paytableModal.addEventListener('click', (e) => {
-            if (e.target === paytableModal) {
-                paytableModal.classList.add('hidden');
-                paytableModal.classList.remove('flex');
-            }
-        });
-
-        refillBtn.addEventListener('click', () => {
-            initAudio();
-            state.balance += 1000;
-            playWinFanfare(false);
-            resultMsgEl.textContent = 'Баланс поповнено! +1 000 фантиків у кишені 🎉';
-            updateUI();
-        });
-
-        soundToggle.addEventListener('click', () => {
-            initAudio();
-            state.soundEnabled = !state.soundEnabled;
-            updateUI();
-        });
-
-        betBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                initAudio();
-                playTone(500, 0.04, 'triangle', 0.05);
-                state.bet = parseInt(btn.dataset.bet, 10);
-                updateUI();
-            });
-        });
-
-        betMinus.addEventListener('click', () => {
-            initAudio();
-            const idx = BET_STEPS.indexOf(state.bet);
-            if (idx > 0) {
-                state.bet = BET_STEPS[idx - 1];
-                playTone(420, 0.04, 'triangle', 0.05);
-                updateUI();
-            }
-        });
-
-        betPlus.addEventListener('click', () => {
-            initAudio();
-            const idx = BET_STEPS.indexOf(state.bet);
-            if (idx >= 0 && idx < BET_STEPS.length - 1) {
-                state.bet = BET_STEPS[idx + 1];
-                playTone(580, 0.04, 'triangle', 0.05);
-                updateUI();
-            }
-        });
-
-        // --- 12. Стартова відмальовка ---
-        reels[0].innerHTML = [SYMBOLS[2], SYMBOLS[0], SYMBOLS[5]].map((s, r) => renderCellHTML(s, r, 0)).join('');
-        reels[1].innerHTML = [SYMBOLS[3], SYMBOLS[1], SYMBOLS[6]].map((s, r) => renderCellHTML(s, r, 1)).join('');
-        reels[2].innerHTML = [SYMBOLS[4], SYMBOLS[0], SYMBOLS[2]].map((s, r) => renderCellHTML(s, r, 2)).join('');
-        renderPaylinesDiagram();
-        renderPaytable();
-        updateUI();
-    </script>
-</body>
-</html>
+                            <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-red-950/75 to-amber-950/50 rounded-2xl px-
